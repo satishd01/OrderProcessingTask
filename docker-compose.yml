@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      WORKER_COUNT: 4
+      RETRY_COUNT: 3
+      RETRY_DELAY_MS: 1000
+      JOB_TIMEOUT_MS: 30000
+      CRON_INTERVAL_MS: 60000
+      QUEUE_PERSISTENCE_FILE: ./queue_state.json
+      NODE_ENV: production
+    volumes:
+      - queue_data:/app/queue_state.json
+    restart: unless-stopped
+
+volumes:
+  queue_data:

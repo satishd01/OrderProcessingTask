@@ -25,43 +25,56 @@ A production-grade, zero-dependency background job processing system built with 
 
 ---
 
-## Installation & Setup
+## Running the Application
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/satishd01/OrderProcessingTask.git
-   cd OrderProcessingTask
-   ```
+### Option A — Docker (No Node.js installation required)
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+> Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) only.
 
-3. **Configure Environment Variables**:
-   Copy `.env.example` to create `.env` (or run with defaults):
-   ```env
-   PORT=3000
-   WORKER_COUNT=4
-   RETRY_COUNT=3
-   RETRY_DELAY_MS=1000
-   JOB_TIMEOUT_MS=30000
-   CRON_INTERVAL_MS=60000
-   QUEUE_PERSISTENCE_FILE=./queue_state.json
-   ```
+```bash
+git clone https://github.com/satishd01/OrderProcessingTask.git
+cd OrderProcessingTask
+
+docker compose up --build
+```
+
+App starts at `http://localhost:3000`. All env variables are pre-configured inside `docker-compose.yml`.
+
+To stop:
+```bash
+docker compose down
+```
 
 ---
 
-## Running the Application
+### Option B — Local Node.js (v18+)
 
-### Development Mode
+```bash
+git clone https://github.com/satishd01/OrderProcessingTask.git
+cd OrderProcessingTask
+
+npm install
+npm start
+```
+
+App starts at `http://localhost:3000`.
+
+**Development mode** (auto-restarts on file changes):
 ```bash
 npm run dev
 ```
 
-### Production Mode
-```bash
-npm start
+**Environment variables** (optional — all have defaults):
+
+Copy `.env.example` to `.env` and adjust as needed:
+```env
+PORT=3000
+WORKER_COUNT=4
+RETRY_COUNT=3
+RETRY_DELAY_MS=1000
+JOB_TIMEOUT_MS=30000
+CRON_INTERVAL_MS=60000
+QUEUE_PERSISTENCE_FILE=./queue_state.json
 ```
 
 ---
